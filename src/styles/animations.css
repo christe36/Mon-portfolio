@@ -1,0 +1,131 @@
+/* Simple reveal animation for timeline items and skill cards */
+.timeline-item,
+.skill-card,
+.tech-card {
+  opacity: 0;
+  transform: translateY(18px) scale(0.995);
+  transition: opacity 600ms cubic-bezier(.22,.9,.36,1), transform 600ms cubic-bezier(.22,.9,.36,1);
+}
+
+.timeline-item.reveal,
+.skill-card.reveal,
+.tech-card.reveal {
+  opacity: 1;
+  transform: none;
+}
+
+/* hover style for timeline items */
+.timeline-item {
+  transition: box-shadow 240ms ease, transform 240ms ease, opacity 600ms ease;
+  will-change: transform, box-shadow;
+}
+.timeline-item:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 24px rgba(139,92,246,0.15);
+}
+
+.tech-icon,
+.skill-icon {
+  display: inline-block;
+  transition: transform 420ms cubic-bezier(.34,1.56,.64,1), opacity 420ms ease, color 300ms ease;
+}
+
+.tech-card.reveal .tech-icon,
+.skill-card.reveal .skill-icon {
+  transform: translateY(-4px) rotate(-6deg) scale(1.08);
+  opacity: 1;
+}
+
+/* subtle floating on hover */
+.tech-card:hover,
+.skill-card:hover {
+  transform: translateY(-8px) scale(1.04);
+  box-shadow: 0 16px 32px rgba(139,92,246,0.25);
+}
+
+.tech-card:hover .tech-icon {
+  color: var(--accent-light);
+  transform: scale(1.15) rotate(8deg);
+}
+
+.project-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 14px 28px rgba(139,92,246,0.15);
+}
+
+/* icon pulse */
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.08); }
+  100% { transform: scale(1); }
+}
+
+@keyframes pulse-divider {
+  0%, 100% { opacity: 0.5; }
+  50% { opacity: 1; }
+}
+
+.small-pulse {
+  animation: pulse 2.6s ease-in-out infinite;
+  transform-origin: center;
+}
+
+/* hero items with staggered timing */
+.hero-item {
+  opacity: 0; 
+  transform: translateY(12px); 
+  transition: opacity 620ms cubic-bezier(.22,.9,.36,1), transform 620ms cubic-bezier(.22,.9,.36,1); 
+  will-change: transform, opacity;
+}
+.hero-item.reveal { opacity: 1; transform: none; }
+
+/* pricing cards */
+.pricing-card {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 640ms cubic-bezier(.22,.9,.36,1), transform 640ms cubic-bezier(.22,.9,.36,1), all 320ms ease;
+}
+.pricing-card.reveal {
+  opacity: 1;
+  transform: none;
+}
+
+/* project overlay */
+.project-overlay {
+  position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0.45), rgba(0,0,0,0.75)); display:flex; align-items:flex-end; padding:16px; opacity:0; transform:translateY(6px); transition:opacity 380ms ease, transform 380ms ease; pointer-events:none;
+}
+.project-card:hover .project-overlay { opacity:1; transform:none; pointer-events:auto; }
+
+/* contact reveal */
+.contact-field { 
+  opacity: 0; 
+  transform: translateY(10px); 
+  transition: opacity 480ms cubic-bezier(.22,.9,.36,1), transform 480ms cubic-bezier(.22,.9,.36,1); 
+}
+.contact-field.reveal { opacity:1; transform:none; }
+
+/* responsive nav helpers */
+.nav-desktop { display:flex; gap:8px; }
+.nav-mobile { display:none; align-items:center; gap:8px; }
+@media (max-width: 760px) {
+  .nav-desktop { display:none; }
+  .nav-mobile { display:flex; }
+}
+
+/* navbar active */
+.nav-desktop button[data-active="true"], .nav-mobile button[data-active="true"] {
+  background: linear-gradient(90deg,#8b5cf6,#06b6d4); color: white; transform: translateY(-2px) scale(1.05); box-shadow: 0 8px 20px rgba(12,12,30,0.25); transition: all 220ms ease;
+}
+
+/* nav entrance */
+.nav-glass { transform: translateY(-8px); opacity: 0; transition: transform 420ms ease, opacity 420ms ease; }
+.nav-glass.reveal { transform: none; opacity: 1; }
+
+/* pricing card */
+.pricing-card { opacity: 0; transform: translateY(12px); transition: opacity 520ms ease, transform 520ms ease; }
+.pricing-card.reveal { opacity:1; transform:none; }
+
+/* theme toggle spin */
+.theme-toggle { transition: transform 340ms cubic-bezier(.34,1.56,.64,1); }
+.theme-toggle:hover { transform: rotate(20deg) scale(1.1); }
+.theme-toggle:active { transform: rotate(-10deg) scale(0.95); }
